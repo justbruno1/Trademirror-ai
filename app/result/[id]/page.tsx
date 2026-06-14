@@ -4,15 +4,37 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Footer, GlassCard, Navbar, PrimaryButton } from "@/components/ui";
 import { MirrorReport } from "@/components/MirrorReport";
-import { loadLocalReport } from "@/lib/scoring";
+import { buildMirrorReport, loadLocalReport } from "@/lib/scoring";
+import { challengeModes } from "@/lib/challenges";
 import { MirrorReport as Report } from "@/lib/types";
+
+function buildCapabilityFallback(id: string): Report {
+  const mode = challengeModes[0];
+  const answers = mode.questions.map((question, index) => {
+    const humanChoiceId = question.options[Math.min(index % question.options.length, question.options.length - 1)].id;
+    const miraOption = [...question.options].sort((a, b) => b.score - a.score)[0];
+    return {
+      questionId: question.id,
+      humanChoiceId,
+      miraChoice: {
+        choiceId: miraOption.id,
+        confidence: 88,
+        riskLevel: miraOption.risk,
+        reason: `Mira chose ${miraOption.label} because it had the strongest simulated score profile.`
+      }
+    };
+  });
+  const report = buildMirrorReport(mode, answers);
+  return { ...report, id, source: "capability", createdAt: Date.now() };
+}
 
 export default function ResultPage() {
   const params = useParams<{ id: string }>();
   const [report, setReport] = useState<Report | null>(null);
 
   useEffect(() => {
-    setReport(loadLocalReport(params.id));
+    const stored = loadLocalReport(params.id);
+    setReport(stored || (params.id.startsWith("result_") || params.id.includes("demo") ? buildCapabilityFallback(params.id) : null));
   }, [params.id]);
 
   return (

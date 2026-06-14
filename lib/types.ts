@@ -45,6 +45,7 @@ export type RoundAnswer = {
 export type MirrorReport = {
   id: string;
   wallet?: string;
+  source?: "web" | "capability";
   modeId: string;
   modeName: string;
   humanScore: number;

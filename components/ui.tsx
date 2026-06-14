@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
-import { ArrowRight, BarChart3, Bot, ShieldCheck, Trophy, WalletCards } from "lucide-react";
+import { ArrowRight, BarChart3, Bot, Github, ShieldCheck, Trophy, WalletCards } from "lucide-react";
 
 export function GlassCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`glass rounded-lg ${className}`}>{children}</div>;
@@ -96,8 +96,16 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-mirror-border px-5 py-8 text-center text-sm text-mirror-steel">
-      TradeMirror is a simulated strategy game. It does not execute trades or provide financial advice.
+    <footer className="border-t border-mirror-border/70 px-5 py-6 text-xs text-mirror-steel">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <p>TradeMirror AI is a simulated strategy game. It does not execute trades or provide financial advice.</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <a href="https://github.com/justbruno1/Trademirror-ai" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-mirror-white">
+            <Github size={15} />
+            GitHub
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }
